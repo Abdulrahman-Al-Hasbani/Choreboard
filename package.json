@@ -1,6 +1,7 @@
 {
   "name": "choreboard",
   "private": true,
+  "license": "Apache-2.0",
   "scripts": {
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
