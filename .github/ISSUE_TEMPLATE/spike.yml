@@ -1,0 +1,51 @@
+name: Spike
+description: A timeboxed unknown that has to produce a written decision
+# labels: []
+body:
+  - type: markdown
+    attributes:
+      value: A spike is done when a written decision exists in `documentation/architecture/`, not when the code works. Throwaway code is fine, an undocumented result is not.
+
+  - type: input
+    id: spike-id
+    attributes:
+      label: Spike id
+      placeholder: S0-1
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What we do not know, and what we are about to build on top of it.
+      placeholder: Can a mounted tablet hold a TCP socket open for a day under a foreground service?
+    validations:
+      required: true
+
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      value: |
+        - [ ]
+        - [ ]
+        - [ ] Decision written to documentation/architecture/
+    validations:
+      required: true
+
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox
+      placeholder: 1 day
+    validations:
+      required: true
+
+  - type: textarea
+    id: fallback
+    attributes:
+      label: If the answer is no
+      description: What changes. A spike whose failure has no consequence is not worth running.
+    validations:
+      required: true

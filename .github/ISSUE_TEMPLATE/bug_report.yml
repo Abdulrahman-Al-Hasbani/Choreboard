@@ -1,0 +1,85 @@
+name: Bug report
+description: Something behaves wrongly on the tablet or on a phone
+# labels: ["For example: UI BUG"]
+body:
+  - type: markdown
+    attributes:
+      value: Choreboard runs entirely on your local network, so nothing is logged anywhere we can look at. The more detail here, the better.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. On the tablet, tap loaded on the first block
+        2. Pick a 90 minute cycle
+        3. On the phone, ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which device misbehaved
+      options:
+        - The host tablet
+        - A phone client
+        - Both
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: host-device
+    attributes:
+      label: Host device and Android version
+      description: Model and Android version of the tablet running host mode. Vendor battery management on Xiaomi, Samsung and Huawei is a known cause of the host going quiet.
+      placeholder: Lenovo Tab M10, Android 13
+    validations:
+      required: true
+
+  - type: input
+    id: client-device
+    attributes:
+      label: Client device and OS version
+      placeholder: iPhone 13, iOS 18.2
+    validations:
+      required: false
+
+  - type: dropdown
+    id: foreground
+    attributes:
+      label: Was the app in the foreground on the host?
+      options:
+        - Yes, the board was on screen
+        - No, the screen was off or another app was open
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Output of `adb logcat *:S ReactNative:V ReactNativeJS:V` if you have it. Remove anything containing a group secret or invite token before pasting.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: Both devices were on the same wifi, and the router does not have client isolation turned on
+          required: true
+        - label: This paste contains no group secret and no invite token
+          required: true

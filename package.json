@@ -6,10 +6,13 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "lint": "turbo run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "mobile": "pnpm --filter mobile exec expo start --dev-client",
     "android": "pnpm --filter mobile exec expo run:android"
   },
   "devDependencies": {
+    "prettier": "^3.9.6",
     "turbo": "^2.10.11",
     "typescript": "~6.0.3"
   },

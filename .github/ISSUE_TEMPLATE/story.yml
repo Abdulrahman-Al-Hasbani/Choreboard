@@ -1,0 +1,68 @@
+name: Story
+description: A unit of work with acceptance criteria, matching the sprint plan
+# labels: []
+body:
+  - type: markdown
+    attributes:
+      value: One story is one issue. If it needs more than a day, split it. If you cannot write the acceptance criteria, it is not understood well enough to start.
+
+  - type: input
+    id: story-id
+    attributes:
+      label: Story id
+      description: Sprint and number, matching the seeded stories.
+      placeholder: S3-10
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story
+      placeholder: As a new member I want to join by scanning, so that setup takes seconds.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: One checkbox per observable outcome. Not implementation steps.
+      value: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - core
+        - protocol
+        - host
+        - client
+        - ui
+        - native
+        - docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: depends-on
+    attributes:
+      label: Blocked by or blocks
+      description: Other story ids, and any OPEN item in documentation/architecture/protocol.md that has to be decided first.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: V1 scope
+      options:
+        - label: This stays inside V1, Android host only, LAN only, dishwasher only, no ads
+          required: true
