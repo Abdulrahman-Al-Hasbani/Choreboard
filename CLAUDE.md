@@ -91,7 +91,7 @@ Breaking any of these is a bug even if the tests pass.
 - If you need to read a file NOT in the scope, state why before doing it
 
 ## Finishing
-- After all checks pass, write the PR body to `./claude/Explenations/{tasktitel}-summery.md`, then report the summary of changes and the link to the pr_body
+- After all checks pass, write the explenation body to `./claude/Explenations/{tasktitel}-summery.md`, then report the summary of changes and the link to the pr_body
 
 ## Reference files
 - Architecture overview: `./documentation/architecture/architecture.md`
