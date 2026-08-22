@@ -112,6 +112,27 @@ You need two physical devices on the same wifi. Start the app on the tablet, cho
 - **Read the versioned Expo docs.** The SDK is on 57 and the API has moved between majors. https://docs.expo.dev/versions/v57.0.0/ is the reference, not whatever a search engine returns.
 - **Vendor battery killers.** Xiaomi, Samsung and Huawei kill background services far more aggressively than stock Android. Test the host on a cheap tablet, not a flagship. Not yet solved, tracked as S6-6.
 
+### Branching and releases
+
+`dev` is the integration branch, `main` is the release branch. Both are protected: no direct pushes, no force pushes, no deletion, and every change arrives through a pull request with one approval and green CI.
+
+Day to day work goes `feature -> dev`, squash merged, so one story becomes one commit. A release goes `dev -> main` as a **merge commit**, never a squash.
+
+That distinction is the whole reason releases stay painless. A merge commit keeps every commit on `dev` as an ancestor of `main`, so the next release has a real merge base and git computes an honest diff. A squashed release would put main's content into a commit that shares no ancestry with the commits that produced it, and every release after that would show phantom conflicts over changes that were already shipped. GitHub enforces the right method per branch, so the wrong button is not offered.
+
+After anything lands on `main`, `dev` needs that history back, otherwise the branches drift and the next release is built on a stale base. [.github/workflows/backmerge.yml](.github/workflows/backmerge.yml) does this automatically: on every push to `main` it checks whether `dev` already contains `main`, and if not it opens a back-merge pull request. Merge that with **Create a merge commit**. Squashing it would defeat the point.
+
+After a normal release the back-merge is a formality that only moves the merge commit across. It matters after a hotfix that landed straight on `main`, which is real content `dev` would otherwise be missing.
+
+If the automation cannot merge cleanly it fails loudly rather than guessing, and you finish it by hand:
+
+```bash
+git switch dev
+git pull
+git merge main          # resolve conflicts, no squash
+git push
+```
+
 ### Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commit format, PR titles and what CI checks.

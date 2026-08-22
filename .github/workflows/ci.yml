@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main, dev]
+    # backmerge/** is here so the automated back-merge pull request gets a check
+    # run. Pull requests opened with the built-in token do not trigger workflows,
+    # and status checks are keyed by commit, so the push run satisfies the rule.
+    branches: [main, dev, "backmerge/**"]
   pull_request:
 
 jobs:

@@ -18,17 +18,23 @@ Open the repository root as your editor workspace, not `apps/mobile`, or workspa
 
 ## Branches and commits
 
-Branch off `dev`
+`dev` is the integration branch and `main` is the release branch. Branch off `dev` and open your pull request against `dev`. Nothing goes to `main` except a release, which is a pull request from `dev`, or an urgent hotfix.
 
 Name branches after what they do: `feat/qr-invite-screen`, `fix/timer-drift`, `docs/protocol-spec`.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`. Keep the subject line short and say why in the body if the why is not obvious.
 
+Both branches are protected. You cannot push to either directly, force push to them, or delete them, and every change arrives through a reviewed pull request with green CI.
+
 ## Pull requests
 
 Title your PR `[TICKET]-[Feature]` or `[TICKET]-[Fix]`, where the ticket is the story id, for example `S3-10-[Feature]`.
 
-Open it against `main`. Fill in the template, link the issue it closes, and keep it to one story. A PR that touches three unrelated things is three PRs.
+Open it against `dev`. Fill in the template, link the issue it closes, and keep it to one story. A PR that touches three unrelated things is three PRs.
+
+Feature pull requests into `dev` are **squash merged**, one story becomes one commit. Releases from `dev` into `main` are **merge commits**, never squashed, because squashing a release would give `main` content whose commits are not ancestors of `dev` and every later release would then show phantom conflicts. GitHub enforces the correct method on each branch, so the wrong button is not available.
+
+The full release cycle is written up in [Branching and releases](README.md#branching-and-releases).
 
 CI runs `pnpm format:check`, `pnpm typecheck` and `pnpm test` on every pull request and has to be green before merge.
 

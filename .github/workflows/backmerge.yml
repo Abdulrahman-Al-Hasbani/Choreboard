@@ -1,0 +1,71 @@
+name: Back-merge main into dev
+
+# Whenever main moves, dev has to pick that commit up, so the two branches keep
+# the same history and the next release pull request is not opened against a
+# stale base. Fires after a release merge and after any hotfix that landed
+# straight on main.
+#
+# This opens a pull request rather than pushing, because a user owned repository
+# cannot grant the Actions app a ruleset bypass, so the dev rules apply to this
+# workflow like they do to everyone else.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: backmerge-main-to-dev
+  cancel-in-progress: false
+
+jobs:
+  backmerge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Open a back-merge pull request when dev is behind main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags origin main dev
+
+          if git merge-base --is-ancestor origin/main origin/dev; then
+            echo "dev already contains every commit on main, nothing to do"
+            exit 0
+          fi
+
+          existing="$(gh pr list --base dev --state open --json number,headRefName \
+            --jq '[.[] | select(.headRefName | startswith("backmerge/"))] | .[0].number // empty')"
+          if [[ -n "$existing" ]]; then
+            echo "back-merge pull request #$existing is already open, nothing to do"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          branch="backmerge/main-to-dev-${GITHUB_SHA::7}"
+          git checkout -B "$branch" origin/dev
+
+          if ! git merge --no-edit origin/main; then
+            git merge --abort
+            echo "::error::main does not merge cleanly into dev. Do it by hand: git switch dev && git merge main"
+            exit 1
+          fi
+
+          # CI is triggered by this push, not by the pull request, because pull
+          # requests opened with the built-in token do not start workflows.
+          git push origin "$branch"
+
+          gh pr create --base dev --head "$branch" \
+            --title "chore: back-merge main into dev" \
+            --body "Automated. main moved ahead of dev, so dev needs that history before the next release pull request is opened against a stale base.
+
+          Merge this with **Create a merge commit**, never with squash. Squashing it would give dev a new commit holding main's content without main's commits as ancestors, which is the exact divergence this pull request exists to prevent."
